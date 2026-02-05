@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedtime Story Teller</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>✨ Bedtime Story Teller ✨</h1>
+            <p>Create a magical story for your little one.</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Character Selection -->
+            <section id="step-character" class="active">
+                <h2>Choose a Hero</h2>
+                <div class="character-grid">
+                    <div class="card" onclick="selectCharacter('Brave Bunny')">
+                        <div class="emoji">🐰</div>
+                        <h3>Brave Bunny</h3>
+                    </div>
+                    <div class="card" onclick="selectCharacter('Curious Cat')">
+                        <div class="emoji">🐱</div>
+                        <h3>Curious Cat</h3>
+                    </div>
+                    <div class="card" onclick="selectCharacter('Wise Owl')">
+                        <div class="emoji">🦉</div>
+                        <h3>Wise Owl</h3>
+                    </div>
+                    <div class="card" onclick="selectCharacter('Friendly Dragon')">
+                        <div class="emoji">🐲</div>
+                        <h3>Friendly Dragon</h3>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <p>Or name your own hero:</p>
+                    <input type="text" id="custom-character" placeholder="e.g. Super Sam">
+                    <button class="btn-primary" onclick="submitCharacter()">Next ➜</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Scenario & Theme -->
+            <section id="step-scenario" class="hidden">
+                <h2>Set the Scene</h2>
+                <div class="form-group">
+                    <label>Where does the story take place?</label>
+                    <select id="setting-select">
+                        <option value="Magical Forest">Magical Forest</option>
+                        <option value="Space Station">Space Station</option>
+                        <option value="Underwater Castle">Underwater Castle</option>
+                        <option value="Candy Land">Candy Land</option>
+                        <option value="Secret Garden">Secret Garden</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>What is the lesson or theme?</label>
+                    <input type="text" id="theme-input" placeholder="e.g. Friendship, Courage, Sharing">
+                </div>
+                <button class="btn-primary" onclick="generateStory()">Tell Me a Story ✨</button>
+                <button class="btn-secondary" onclick="goBack()">Start Over</button>
+            </section>
+
+            <!-- Step 3: Story Display -->
+            <section id="step-story" class="hidden">
+                <h2>Your Story</h2>
+                <div id="story-content" class="story-box">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Weaving magic...</p>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="resetApp()">Tell Another One 🔄</button>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
